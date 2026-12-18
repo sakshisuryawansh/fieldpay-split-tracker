@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FieldPay & Split Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1>FieldPay & Split Tracker</h1>
+      <p>Shared expenses & instant settlement calculator</p>
+    </header>
+
+    <form id="expenseForm" class="card">
+      <h2>Add Expense</h2>
+
+      <label>
+        What was the expense for?
+        <input type="text" id="title" placeholder="e.g. Diesel, Lunch, Room Rent" required />
+      </label>
+
+      <div class="two">
+        <label>
+          Amount (₹)
+          <input type="number" id="amount" min="1" step="0.01" placeholder="600" required />
+        </label>
+
+        <label>
+          Paid By
+          <input type="text" id="paidBy" placeholder="e.g. Sakshi" required />
+        </label>
+      </div>
+
+      <label>
+        Split Among (comma separated)
+        <input type="text" id="members" placeholder="e.g. Sakshi, Pooja, Neha" required />
+      </label>
+
+      <button type="submit" class="btn-main">Save Expense</button>
+    </form>
+
+    <section class="card">
+      <h2>Who Pays Whom?</h2>
+      <div id="settlements" class="list">No pending settlements.</div>
+    </section>
+
+    <section class="card">
+      <h2>Saved Expenses (<span id="totalText">₹0</span>)</h2>
+      <div id="expensesList" class="list">No expenses added yet.</div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
